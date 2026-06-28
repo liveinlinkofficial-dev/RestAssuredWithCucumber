@@ -3,8 +3,6 @@ package stepDefinitions;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import io.restassured.RestAssured;
-import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.builder.ResponseSpecBuilder;
 import io.restassured.http.ContentType;
 import io.restassured.path.json.JsonPath;
@@ -13,13 +11,10 @@ import io.restassured.specification.RequestSpecification;
 import io.restassured.specification.ResponseSpecification;
 import org.testng.Assert;
 import pojo.AddPlace;
-import pojo.Location;
+import resources.APIResources;
 import resources.TestDataBuild;
 import resources.Utils;
-
 import java.io.FileNotFoundException;
-import java.util.ArrayList;
-import java.util.List;
 import static io.restassured.RestAssured.given;
 import static org.testng.Assert.assertEquals;
 
@@ -38,12 +33,17 @@ public class StepDefinition extends Utils {
 
     }
 
-    @When("user calls {string} with post http request")
-    public void user_calls_with_post_http_request(String string) {
-        resSpec = new ResponseSpecBuilder().expectStatusCode(200).expectContentType(ContentType.JSON).build();
-        response = res.when().post("/maps/api/place/add/json")
-                .then().spec(resSpec).extract().response();
+    @When("user calls {string} with {string} http request")
+    public void user_calls_with_http_request(String resources, String method)  {
 
+        APIResources resourceAPI = APIResources.valueOf(resources);
+        resSpec = new ResponseSpecBuilder().expectStatusCode(200).expectContentType(ContentType.JSON).build();
+
+        if(method.equalsIgnoreCase("POST")) {
+            response = res.when().post(resourceAPI.getResource());
+        }else if(method.equalsIgnoreCase("GET")){
+            response = res.when().post(resourceAPI.getResource());
+        }
     }
 
     @Then("the API call is success with status code {int}")
