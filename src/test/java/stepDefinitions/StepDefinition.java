@@ -17,6 +17,7 @@ import pojo.Location;
 import resources.TestDataBuild;
 import resources.Utils;
 
+import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.List;
 import static io.restassured.RestAssured.given;
@@ -32,13 +33,15 @@ public class StepDefinition extends Utils {
 
 
     @Given("Add Place Payload")
-    public void add_place_payload() {
+    public void add_place_payload() throws FileNotFoundException {
          res = given().spec(requestSpecification()).body(data.addPlacePayload());
+
     }
 
     @When("user calls {string} with post http request")
     public void user_calls_with_post_http_request(String string) {
-         response = res.when().post("/maps/api/place/add/json")
+        resSpec = new ResponseSpecBuilder().expectStatusCode(200).expectContentType(ContentType.JSON).build();
+        response = res.when().post("/maps/api/place/add/json")
                 .then().spec(resSpec).extract().response();
 
     }
