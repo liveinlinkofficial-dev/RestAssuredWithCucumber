@@ -9,3 +9,4 @@ Feature: Validating Place API's
   Examples:
     | name    | language | address            |
     | AAhouse | English  | World corss center |
+    | BBhouse | Spanish  | World cross center |
