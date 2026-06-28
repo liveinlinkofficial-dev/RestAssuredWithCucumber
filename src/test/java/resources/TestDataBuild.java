@@ -7,14 +7,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class TestDataBuild {
-public AddPlace addPlacePayload(){
+public AddPlace addPlacePayload(String name, String language, String address){
     AddPlace p = new AddPlace();
     p.setAccuracy(50);
-    p.setAddress("29, side layout, cohen 09");
-    p.setLanguage("Frech-IN");
+    p.setAddress(address);
+    p.setLanguage(language);
     p.setPhone_number("(+91) 9838933937");
     p.setWebsites("https://rahulshettyacadeny.com");
-    p.setName("Frontline house");
+    p.setName(name);
     List<String> myList = new ArrayList<String>();
     myList.add("Shoe park");
     myList.add("shop");
